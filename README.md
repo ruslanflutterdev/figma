@@ -1,16 +1,46 @@
-# figma
+# 🎨 Responsive Video Detail UI
 
-A new Flutter project.
+Этот проект представляет собой реализацию адаптивного пользовательского интерфейса экрана просмотра видео на Flutter. Основной акцент сделан на корректное отображение контента на любых устройствах: от мобильных телефонов до огромных мониторов, используя брейкпоинты (breakpoints).
 
-## Getting Started
+## ✨ Особенности
 
-This project is a starting point for a Flutter application.
+* **📱 Полная адаптивность**: Поддержка 5 диапазонов экранов с уникальной версткой для каждого:
+    * **SM/MD**: Мобильные устройства и планшеты.
+    * **LG**: Небольшие ноутбуки.
+    * **XL**: Стандартные десктопы.
+    * **XXL**: Большие мониторы.
+    * **XXXL**: Сверхширокие экраны.
+* **📐 Система сеток**: Использование `LayoutBuilder` и кастомных утилит для переключения макетов.
+* **🧩 Модульные виджеты**: UI разбит на независимые компоненты:
+    * Секция комментариев (`CommentSection`).
+    * Список похожих видео (`CardList`).
+    * Информация об авторе (`AuthorInfoPlaceholder`).
+* **🖼️ Плейсхолдеры**: Реализованы заглушки (Placeholder widgets) для имитации загрузки контента или отсутствующих данных.
 
-A few resources to get you started if this is your first Flutter project:
+## 🛠 Технологический стек
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+* **Фреймворк**: [Flutter](https://flutter.dev/) (Dart)
+* **Подход к адаптации**: Условный рендеринг лейаутов в зависимости от ширины экрана (см. `lib/utils/breakpoint.dart`).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📂 Структура проекта
+
+Проект организован с четким разделением логики отображения (layouts) и компонентов (widgets):
+
+```text
+lib/
+├── screens/
+│   └── video_detail_screen.dart   # Главный экран, определяющий, какой layout показать
+├── utils/
+│   └── breakpoint.dart            # Константы ширины экрана (Breakpoints)
+├── widgets/
+│   ├── common/                    # Общие виджеты (заглушки плеера, контейнеры)
+│   ├── layouts/                   # Различные варианты верстки экрана
+│   │   ├── video_detail_layout_sm_md.dart
+│   │   ├── video_detail_layout_lg.dart
+│   │   ├── video_detail_layout_xl.dart
+│   │   └── ...
+│   └── videodetail/               # Виджеты, специфичные для экрана видео
+│       ├── author_info_placeholder.dart
+│       ├── card_list.dart
+│       └── comment_section.dart
+└── main.dart                      # Точка входа
